@@ -13,7 +13,7 @@ export default mergeConfig(
       port:9606, // 这是页面端口
       proxy: {
         '/admin': {
-          target: 'http://127.0.0.1:8600/admin',//后端端口  代理的地址(http://youdomain.cn替换你自己的)
+          target: 'http://127.0.0.1:8606/admin',//后端端口（与 .env 中 VITE_API_BASE_URL 一致）
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/admin/, '')//这里的/需要转义
         }

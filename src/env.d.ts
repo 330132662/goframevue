@@ -6,8 +6,12 @@ declare module "*.vue" {
   export default component;
 }
 interface ImportMetaEnv {
+  readonly VITE_APP_ENV: string;
   readonly VITE_API_BASE_URL: string;
   readonly VITE_API_DOMAIN: string;
+  readonly VITE_ENCRYPT: string;
+  readonly VITE_OTTOKEN: string;
+  readonly VITE_APP_SETTING: string;
 }
 declare interface Window {
   globalConfig: any
