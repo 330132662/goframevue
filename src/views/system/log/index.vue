@@ -19,6 +19,11 @@
               <icon-lock /> 登录日志
             </template>
           </a-tab-pane>
+          <a-tab-pane key="3">
+            <template #title>
+              <icon-code /> 运行日志
+            </template>
+          </a-tab-pane>
         </a-tabs>
         <keep-alive>
           <component :is="PaneMap[activeKey]" v-model="isFullscreen"/>
@@ -31,13 +36,15 @@
 import { ref, watch } from 'vue';
 import OperationLog from './operation/index.vue'
 import LoginLog from './login/index.vue'
+import RunLog from './runlog/index.vue'
 import { useRoute,useRouter} from 'vue-router'
 const route = useRoute(),router=useRouter()
 const isFullscreen = ref(false);
 
 const PaneMap: any= {
 1: OperationLog,
-2: LoginLog
+2: LoginLog,
+3: RunLog
 }
 
 const activeKey = ref('1')
