@@ -52,6 +52,8 @@
           <cell-status v-else :status="record.status" />
         </template>
         <template #operations="{ record }">
+          <a-button type="text" size="mini" @click="openBindModal(record)">绑定管理员</a-button>
+          <a-divider direction="vertical" />
           <template v-if="record.is_platform !== 1">
             <Icon icon="svgfont-edit-square" class="iconbtn" @click="openEditDrawer(record)" :size="18" color="#0960bd" />
             <a-divider direction="vertical" />
@@ -59,7 +61,7 @@
               <Icon icon="svgfont-delete" class="iconbtn" :size="18" color="#ed6f6f" />
             </a-popconfirm>
           </template>
-          <span v-else class="platform-tag">平台租户 · 受保护</span>
+          <span v-else class="platform-tag">编辑/删除已保护</span>
         </template>
       </a-table>
     </page-card>
@@ -95,13 +97,41 @@
         <a-button type="primary" :loading="saving" @click="handleSave">确定</a-button>
       </div>
     </a-drawer>
+
+    <!-- 绑定管理员弹窗 -->
+    <a-modal
+      v-model:visible="bindVisible"
+      :title="'绑定管理员 —— ' + (bindTarget?.name || '')"
+      :footer="false"
+      width="720px"
+      unmount-on-close
+    >
+      <div class="bind-tip">
+        <icon-info-circle class="tip-icon" />
+        勾选右侧管理员后保存，已选中的管理员 <b>租户归属</b> 将变更为当前租户（原租户会失去这些管理员）
+      </div>
+      <a-transfer
+        v-model="bindValues"
+        :data="adminOptions"
+        :show-search="true"
+        :search-placeholder="['搜索用户名/姓名', '搜索已选']"
+        :disabled="bindLoading"
+        :titles="['可选管理员', '已绑定管理员']"
+        :pagination="true"
+        :page-size="10"
+      />
+      <div class="drawer-footer">
+        <a-button @click="bindVisible = false">取消</a-button>
+        <a-button type="primary" :loading="bindSaving" @click="handleBindSave">保存绑定</a-button>
+      </div>
+    </a-modal>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref, watch } from 'vue';
 import useLoading from '@/hooks/loading';
-import { getList, save, upStatus, del } from '@/api/system/tenant';
+import { getList, save, upStatus, del, getAdmins, bindAdmins } from '@/api/system/tenant';
 import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
 import cloneDeep from 'lodash/cloneDeep';
 import { dayjs, shortcuts } from '@/utils/dayjs';
@@ -130,6 +160,48 @@ const defaultFormModel = () => ({
 });
 const formModel = ref(defaultFormModel());
 
+// ========== 绑定管理员相关 ==========
+const bindVisible = ref(false);
+const bindLoading = ref(false);
+const bindSaving = ref(false);
+const bindTarget = ref<any>(null);
+const adminOptions = ref<any[]>([]);
+const bindValues = ref<number[]>([]);
+
+const openBindModal = async (record: any) => {
+  bindTarget.value = record;
+  bindLoading.value = true;
+  bindVisible.value = true;
+  try {
+    const res = await getAdmins({ tenant_id: record.id });
+    const all: any[] = res.list || [];
+    adminOptions.value = all.map((a) => ({
+      value: a.id,
+      label: `${a.username}（${a.name || a.nickname || '-'}）${a.tenant_name ? ' · ' + a.tenant_name : ''}`,
+      disabled: false,
+    }));
+    // 已绑定的 admin_id 列表
+    bindValues.value = all.filter((a) => a.is_bound).map((a) => a.id);
+  } catch { /* 错误已拦截 */ }
+  bindLoading.value = false;
+};
+
+const handleBindSave = async () => {
+  if (!bindTarget.value) return;
+  bindSaving.value = true;
+  try {
+    await bindAdmins({
+      tenant_id: bindTarget.value.id,
+      admin_ids: bindValues.value,
+    });
+    Message.success('绑定成功');
+    bindVisible.value = false;
+    fetchData();
+  } catch { /* 错误已拦截 */ }
+  bindSaving.value = false;
+};
+
+// ========== 原有逻辑 ==========
 const fetchData = async () => {
   setLoading(true);
   try {
@@ -140,7 +212,7 @@ const fetchData = async () => {
 };
 
 const reset = () => {
-  formModel.value = { ...defaultFormModel(), code: formModel.value.code }; // 保留搜索条件
+  formModel.value = { ...defaultFormModel(), code: formModel.value.code };
   formModel.value.code = '';
   formModel.value.name = '';
   formModel.value.status = '' as any;
@@ -191,7 +263,7 @@ const handleStatus = async (record: any) => {
     await upStatus({ id: record.id, status: record.status });
     Message.success('状态更新成功');
   } catch {
-    record.status = record.status === 1 ? 0 : 1; // 回滚
+    record.status = record.status === 1 ? 0 : 1;
   }
 };
 
@@ -212,4 +284,12 @@ export default { name: 'tenant' };
 .iconbtn { user-select: none; cursor: pointer; opacity: .8; &:hover { opacity: 1; } }
 .platform-tag { color: var(--color-text-3); font-size: 12px; }
 .drawer-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border-2); }
+.bind-tip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 12px; margin-bottom: 16px;
+  background: var(--color-fill-2); border-radius: 4px;
+  font-size: 12px; color: var(--color-text-2);
+  b { color: var(--color-text-1); }
+}
+.tip-icon { color: var(--color-blue-6); }
 </style>

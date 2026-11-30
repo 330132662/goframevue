@@ -6,6 +6,9 @@ enum Api {
   save = '/system/tenant/save',
   upStatus = '/system/tenant/upStatus',
   del = '/system/tenant/del',
+  getAdmins = '/system/tenant/getAdmins',
+  bindAdmins = '/system/tenant/bindAdmins',
+  getTenantAdmins = '/system/tenant/getTenantAdmins',
 }
 
 export function getList(params: any) {
@@ -20,4 +23,13 @@ export function upStatus(params: object) {
 }
 export function del(params: object) {
   return defHttp.delete({ url: Api.del, params: params }, { errorMessageMode: 'message' });
+}
+export function getAdmins(params: any) {
+  return defHttp.get({ url: Api.getAdmins, params }, { errorMessageMode: 'message' });
+}
+export function bindAdmins(params: object) {
+  return defHttp.post({ url: Api.bindAdmins, params }, { errorMessageMode: 'message' });
+}
+export function getTenantAdmins(params: any) {
+  return defHttp.get({ url: Api.getTenantAdmins, params }, { errorMessageMode: 'message' });
 }
