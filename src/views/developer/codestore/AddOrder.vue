@@ -20,9 +20,9 @@
                     </div>
                     <div class="filed-item">
                         <div class="label">收款账号：</div>
-                        <div class="text" style="color:#165dff;">{{ orderdata.paycode.pay_type=="self"?"插件开发者自己收款":"GoFly平台收款" }}</div>
+                        <div class="text" style="color:#165dff;">{{ orderdata.paycode.pay_type=="self"?"插件开发者自己收款":"www.appppa.cn平台收款" }}</div>
                     </div>
-                    <div class="texttig"> 
+                    <div class="texttig">
                        选择支付方式，输入插件金额付款完成，点击“立即提交订单”，社区接收都订单后核对支付金额处理订单，处理后即可点击“安装”使用插件。平台7x24小时都可以处理订单，提交后会在10秒~1分钟处理
                     </div>
                 </div>
@@ -48,26 +48,26 @@
                             <a-image
                                 width="220"
                                 :preview="false"
-                                src="https://api.goflys.cn/common/uploadfile/get_image?url=resource/staticfile/alapy2.png"
+                                src="https://api.www.appppa.cn/common/uploadfile/get_image?url=resource/staticfile/alapy2.png"
                             />
                         </div>
                         <div class="paymind">
                             <a-image
                                 width="220"
                                 :preview="false"
-                                src="https://api.goflys.cn/common/uploadfile/get_image?url=resource/staticfile/wxpay.jpg"
+                                src="https://api.www.appppa.cn/common/uploadfile/get_image?url=resource/staticfile/wxpay.jpg"
                             />
                         </div>
                     </div>
                 </div>
             </div>
             <div class="footer">
-                <div >推荐使用支付宝、微信转账有限制，可以先付款再提交订单、也可先提交订单再付款、我们根据付款备注处理订单<span style="color:red;">（本次是{{ orderdata.paycode.pay_type=="self"?"插件作者自己收款":"GoFly平台收款" }}）</span></div>
+                <div >推荐使用支付宝、微信转账有限制，可以先付款再提交订单、也可先提交订单再付款、我们根据付款备注处理订单<span style="color:red;">（本次是{{ orderdata.paycode.pay_type=="self"?"插件作者自己收款":"www.appppa.cn平台收款" }}）</span></div>
                 <div class="loginbtn">
                     <a-button type="primary" long shape="round" size="large" @click="onLogin">立即提交订单</a-button>
                 </div>
                <div class="agree">
-                  购买即代表同意<a-link href="https://goflys.cn/ardetail?id=12"  target="_blank">gofly快速开发框架插件协议</a-link>
+                  购买即代表同意<a-link href="https://www.appppa.cn/ardetail?id=12"  target="_blank">www.appppa.cn快速开发框架插件协议</a-link>
                </div>
             </div>
         </div>
@@ -238,5 +238,4 @@ setup(_, { emit }) {
     }
    }
 </style>
-    
-    
+

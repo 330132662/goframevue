@@ -115,7 +115,7 @@ components: {
 },
 emits: ['ok'],
 setup(_, { emit }) {
-    const loginConfig = useStorage('goflycode-login', {
+    const loginConfig = useStorage('www.appppa.cncode-login', {
         rememberMe: true,
         username: "", // 演示默认值
         password: "" // 演示默认值
@@ -203,7 +203,7 @@ setup(_, { emit }) {
             }
         }
     }
-   
+
     // 定时器id
     let clearId=ref();
     // 倒计时时间
@@ -442,5 +442,4 @@ setup(_, { emit }) {
     }
 }
 </style>
-    
-    
+

@@ -24,7 +24,7 @@
         </a-col>
         <a-col :span="12">
           <a-form-item label="上级菜单" field="pid" style="margin-bottom:15px;" :rules="[{required:formData.type==2?true:false,message:'请选择上级菜单'}]">
-            <a-tree-select placeholder="选择上级菜单" :data="parntList" 
+            <a-tree-select placeholder="选择上级菜单" :data="parntList"
              :fieldNames="{
                 key: 'id',
                 title: 'title',
@@ -62,7 +62,7 @@
           </a-form-item>
         </a-col>
         <a-col :span="12"  v-if="formData.type!=2">
-          <a-form-item field="routepath" label="路由地址" validate-trigger="input" :help="formData.type==1?'如果路由地址不需要继承上层地址，可在名称前添加/，如：/user':''" :rules="[{required:true,message:'请填写路由地址'}]" tooltip="前端访问url路径，如：https://goflys.cn/detail中的detail，建议和路由名称或者文件目录一致">
+          <a-form-item field="routepath" label="路由地址" validate-trigger="input" :help="formData.type==1?'如果路由地址不需要继承上层地址，可在名称前添加/，如：/user':''" :rules="[{required:true,message:'请填写路由地址'}]" tooltip="前端访问url路径，如：https://www.appppa.cn/detail中的detail，建议和路由名称或者文件目录一致">
             <a-input-group style="width: 100%;">
               <a-select :options="[{value:'root',label:'单独地址'},{value:'extend',label:'继承地址'}]" v-model="routepathType" style="width:140px;" placeholder="路由形式" :disabled="formData.type == 0&&formData.pid == 0" @change="handleRoutepath"/>
               <a-input v-model="formData.routepath" placeholder="前端路由地址path建议与路由名称一致" @input="handleRoutepath" allow-clear/>
@@ -406,10 +406,10 @@
       const handleCopyAuth=()=>{
          CopyText(`v-permission="['${formData.value.permission}']"`,t('sys.copy.success'))
       }
-     
-      return { 
-        registerModal, 
-        getTitle, 
+
+      return {
+        registerModal,
+        getTitle,
         routepathType,
         handleSubmit,
         formRef,

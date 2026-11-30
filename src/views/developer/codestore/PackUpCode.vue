@@ -37,7 +37,7 @@
                           </div>
                           <div class="selectemenu" v-if="bmenuboxbar=='selectemenu'">
                               <a-tree-select
-                                v-model="formData.menutree" 
+                                v-model="formData.menutree"
                                 :allow-search="true"
                                 :allow-clear="true"
                                 :tree-checkable="true"
@@ -132,12 +132,12 @@
                           <a-input v-model="formData.title" placeholder="请填包名称（标题）" allow-clear/>
                       </a-form-item>
                       <a-row :gutter="16">
-                      <a-col :span="14"> 
+                      <a-col :span="14">
                         <a-form-item field="version" label="版本号" :rules="[{required:true,message:'请填写版本号'}]" >
                             <a-input v-model="formData.version" placeholder="请填版本号" allow-clear/>
                         </a-form-item>
                       </a-col>
-                      <a-col :span="10"> 
+                      <a-col :span="10">
                         <a-form-item field="price" label="价格" :label-col-style="{flex:'auto'}">
                             <a-input-number v-model="formData.price" :min="0" placeholder="请填价格" allow-clear/>
                         </a-form-item>
@@ -169,7 +169,7 @@
                     </a-col>
                     <a-col :span="24" v-if="tabwarehouse=='public'">
                       <a-alert title="上传公共仓注意事项">
-                        1.上传代码仓后到个人中心（<a href="https://goflys.cn/" target="_blank">gofly快速开发社区</a>）的代码仓插件管理编辑插件的介绍详情和上传封面图。<br>
+                        1.上传代码仓后到个人中心（<a href="https://www.appppa.cn/" target="_blank">www.appppa.cn快速开发社区</a>）的代码仓插件管理编辑插件的介绍详情和上传封面图。<br>
                         2.如果有开发文档再到点到查看插件详情的右上角编辑开发文档。
                       </a-alert>
                     </a-col>
@@ -199,7 +199,7 @@
   import type { RequestOption} from '@arco-design/web-vue/es/upload/interfaces';
   import {Icon} from '@/components/Icon';
   import { useClipboard } from '@vueuse/core';
-  import Login from "./Login.vue"; 
+  import Login from "./Login.vue";
   import GetDirForm from './GetDirForm.vue';
   export default defineComponent({
     name: 'AddBook',
@@ -284,7 +284,7 @@
                 setLoading(false);
               }else{//提交到代码仓
                 if(tabwarehouse.value=="public"&&!code_token.value){//登录窗口
-                  Message.warning({content:"上传代码到公共仓，请先登录",id:"PackCode",duration:2000})     
+                  Message.warning({content:"上传代码到公共仓，请先登录",id:"PackCode",duration:2000})
                   loginRef.value.showLogin(domian.value)
                   return;
                 }
@@ -292,14 +292,14 @@
                   upCodeToServer()
                 }else{
                   if(upFileList.value.length==0){
-                    Message.warning({content:"请先选择插件代码再上传操作",id:"PackCode",duration:2000})     
+                    Message.warning({content:"请先选择插件代码再上传操作",id:"PackCode",duration:2000})
                     return;
                   }
                   uploadRef.value.submit();
                 }
               }
           }else{
-             Message.warning({content:"请填写必填选项",id:"PackCode",duration:2000})     
+             Message.warning({content:"请填写必填选项",id:"PackCode",duration:2000})
           }
         } catch (error) {
           setLoading(false);
@@ -347,7 +347,7 @@
                   Message.success({content:"上传文件成功",id:"PackCode",duration:2000})
                 }else{
                   uploadRef.value.abort()
-                  Message.warning({content:resdata.message,id:"PackCode",duration:2000})   
+                  Message.warning({content:resdata.message,id:"PackCode",duration:2000})
                 }
               } catch (error) {
                 onError(error);
@@ -363,7 +363,7 @@
      //上传代码到代码仓服务器（先上传附件）
      const upCodeToServer=async()=>{
           if(!formData.value.goframe_file){
-                Message.warning({content:"没有找到代码包",id:"PackCode",duration:2000})         
+                Message.warning({content:"没有找到代码包",id:"PackCode",duration:2000})
             }else{
               try {
                 setLoading(true);
@@ -393,8 +393,8 @@
       }
       //过滤报包名汉字
       const filterName=async(strValue:any)=>{
-        var reg = /[\u4e00-\u9fa5]/g;   
-        formData.value.name=strValue.replace(reg, "");   
+        var reg = /[\u4e00-\u9fa5]/g;
+        formData.value.name=strValue.replace(reg, "");
       }
       //登录成功
       const loginOk=(val:any)=>{
@@ -439,9 +439,9 @@
       const onChangeUpload=(fileList:any,fileItem:any)=>{
         upFileList.value=fileList
       }
-      return { 
-        registerModal, 
-        getTitle, 
+      return {
+        registerModal,
+        getTitle,
         loading,
         currentindex,
         formData,
@@ -588,7 +588,7 @@
   padding: 10px;
   border-radius: 3px;
   .icon{
-      padding-right: 10px;  
+      padding-right: 10px;
   }
   .name{
     flex: 1;

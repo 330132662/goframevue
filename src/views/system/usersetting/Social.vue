@@ -72,9 +72,9 @@ modeList.value = [
 // 绑定
 const onBinding = (type: string, status: boolean) => {
   if (!status) {
-    window.open("https://gitee.com/login?redirect_to_url=https%3A%2F%2Fgitee.com%2Foauth%2Fauthorize%3Fresponse_type%3Dcode%26client_id%3D39efc49924f2505b1033372b82a46b2a21f55ff544c9d17005bffce50a649ad0%26redirect_uri%3Dhttps://api.goflys.cn/home%26state%3D93f8790827104c1098280da11b3b2ad4%26scope%3Duser_info", '_self')
+    window.open("https://gitee.com/login?redirect_to_url=https%3A%2F%2Fgitee.com%2Foauth%2Fauthorize%3Fresponse_type%3Dcode%26client_id%3D39efc49924f2505b1033372b82a46b2a21f55ff544c9d17005bffce50a649ad0%26redirect_uri%3Dhttps://api.www.appppa.cn/home%26state%3D93f8790827104c1098280da11b3b2ad4%26scope%3Duser_info", '_self')
   } else {
-   
+
   }
 }
 

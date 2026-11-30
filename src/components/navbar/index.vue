@@ -1,5 +1,5 @@
 <template>
-  <div class="navbar" :style="{ backgroundImage:(theme === 'dark'||!appStore.navBg)?'':'url(https://cms.goflys.cn/navbarbg.jpg) ', backgroundSize:'100% 60px'}">
+  <div class="navbar" :style="{ backgroundImage:(theme === 'dark'||!appStore.navBg)?'':'url(https://cms.www.appppa.cn/navbarbg.jpg) ', backgroundSize:'100% 60px'}">
     <div class="left-side">
       <a-space>
         <img

@@ -55,9 +55,9 @@
           <!--协议-->
           <div class="protocol-text">
             {{ $t('login.form.login.agree') }} {{ AppTitle }}
-            <a href="https://goflys.cn/" target="_blank">{{ $t('login.form.login.service') }}</a>
+            <a href="https://www.appppa.cn/" target="_blank">{{ $t('login.form.login.service') }}</a>
             {{ $t('login.form.login.and') }}
-            <a href="https://goflys.cn/" target="_blank">{{ $t('login.form.login.policy') }}</a>
+            <a href="https://www.appppa.cn/" target="_blank">{{ $t('login.form.login.policy') }}</a>
           </div>
           <!--其他登录方式-->
           <div class="login-ouath text-conent">
@@ -78,7 +78,7 @@
           </div>
           <!--没有账号跳转注册-->
           <div class="no-account-register flex-all-center">
-            {{ $t('login.form.no-acount') }}<a href="https://goflys.cn/"><span style="font-weight: 500;">{{ $t('login.form.register.now') }}</span></a>
+            {{ $t('login.form.no-acount') }}<a href="https://www.appppa.cn/"><span style="font-weight: 500;">{{ $t('login.form.register.now') }}</span></a>
           </div>
 
         </div>

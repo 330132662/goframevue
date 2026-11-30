@@ -1,8 +1,8 @@
 <template>
    <a-card class="general-card contentcard" v-if="formData">
-        <template #title> 
+        <template #title>
           文件上传配置
-         <span class="tig" >配置文件位置：manifest/config/upload.yaml</span>  
+         <span class="tig" >配置文件位置：manifest/config/upload.yaml</span>
         </template>
         <a-form ref="formRef" :model="formData" auto-label-width>
           <a-row :gutter="80">
@@ -100,7 +100,7 @@
               <a-form-item
                 label="上传文件路径"
                 field="DirPath"
-                tooltip="上传到服务器目录路径，如本地：/resource/uploads/、腾讯云:/goflys、七牛云：image、阿里云：resource/uploads，注意：阿里云和七牛云路径前后不能带/否则报错"
+                tooltip="上传到服务器目录路径，如本地：/resource/uploads/、腾讯云:/www.appppa.cns、七牛云：image、阿里云：resource/uploads，注意：阿里云和七牛云路径前后不能带/否则报错"
               >
                 <a-input v-model="formData.DirPath" placeholder="填写上传附件路径" allow-clear style="max-width: 560px;"/>
               </a-form-item>
@@ -145,7 +145,7 @@
         </a-form>
     </a-card>
   </template>
-  
+
   <script lang="ts" setup>
     import { ref, onMounted } from 'vue';
     //api
@@ -212,7 +212,7 @@
       }
     }
   </script>
-  
+
   <style scoped lang="less">
   .contentcard{
         overflow: hidden;
@@ -238,4 +238,3 @@
       padding-left: 5px;
     }
   </style>
-  

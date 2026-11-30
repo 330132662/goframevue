@@ -21,7 +21,7 @@
                     </template>
                     <span style="user-select: none;">配置企业私有仓网址</span>
                   </a-link>
-                  <a-link v-if="tabwarehouse=='private'" icon href="//goflys.cn/codedetail?id=21"  target="_blank" style="margin-left: 15px;">
+                  <a-link v-if="tabwarehouse=='private'" icon href="//www.appppa.cn/codedetail?id=21"  target="_blank" style="margin-left: 15px;">
                     <span style="user-select: none;">查看私有仓部署说明</span>
                   </a-link>
                 </a-popconfirm>
@@ -30,7 +30,7 @@
             <div class="cright">
             <a-tooltip content="点击获取框架最新版本">
               <a-link @click="handleAsyncVersion"><Icon icon="svgfont-banbengengxin1" class="tbicon" :size="16" ></Icon><span style="user-select: none;">框架版本更新<span style="font-size: 10px;">v{{ version }}</span></span></a-link>
-            </a-tooltip> 
+            </a-tooltip>
           </div>
         </div>
         <div class="one-line-bar">
@@ -39,7 +39,7 @@
               <template v-for="item in catelist">
                 <a-tooltip :content="item.remark">
                 <a-radio  :value="item.id">{{item.name}}</a-radio>
-                </a-tooltip> 
+                </a-tooltip>
               </template>
             </a-radio-group>
         </div>
@@ -95,12 +95,12 @@
           size="large"
           :default-expand-all-rows="true"
           ref="artable"
-          @page-change="handlePaageChange" 
-          @page-size-change="handlePaageSizeChange" 
+          @page-change="handlePaageChange"
+          @page-size-change="handlePaageSizeChange"
         >
           <template #title="{record,column}">
               <a-tooltip content="查看代码包介绍和使用文档">
-                <a-link v-if="tabwarehouse=='public'" :href="`https://goflys.cn/codedetail?id=${record.id}&token=${token_str}`" target="_blank" icon>{{ record[column.dataIndex] }}</a-link>
+                <a-link v-if="tabwarehouse=='public'" :href="`https://www.appppa.cn/codedetail?id=${record.id}&token=${token_str}`" target="_blank" icon>{{ record[column.dataIndex] }}</a-link>
                 <a-link v-else @click="handleShowPrivate(record)">{{ record[column.dataIndex] }}</a-link>
               </a-tooltip>
           </template>
@@ -173,7 +173,7 @@
        <ShowPrivateContent @register="registerPrivateModal" />
     </div>
   </template>
-  
+
   <script lang="ts" setup>
     import { ref, reactive, watch, onMounted } from 'vue';
     import useLoading from '@/hooks/loading';
@@ -193,12 +193,12 @@
     import { Pagination } from '@/types/global';
     import { threeOperation } from '@/utils/is';
     import { cstoreIsLogin,getCstoreToken,clearCstoreToken } from '@/utils/auth';//登录判断
-    import Login from "./Login.vue"; 
+    import Login from "./Login.vue";
     import RequireForm from './RequireForm.vue';
     import PackUpCode from './PackUpCode.vue';
     import CheckPackName from './CheckPackName.vue';
     import ShowPrivateContent from './ShowPrivateContent.vue';
-    import AddOrder from "./AddOrder.vue"; 
+    import AddOrder from "./AddOrder.vue";
     var ButtonGroup=Button.Group
     const [registerRequireModal, { openModal:openRequireModal }] = useModal();
     const [registerPackUpCodeModal, { openModal:openPackUpCodeModal }] = useModal();
@@ -206,8 +206,8 @@
     const tabwarehouse = ref('public');
     const token_str = ref(getCstoreToken());
     //配置仓库地址
-    // let baseRootUrl = import.meta.env.VITE_APP_ENV=="production"?"https://api.goflys.cn":"http://localhost:8110"//社区本地开发使用
-    let baseRootUrl = "https://api.goflys.cn"
+    // let baseRootUrl = import.meta.env.VITE_APP_ENV=="production"?"https://api.www.appppa.cn":"http://localhost:8110"//社区本地开发使用
+    let baseRootUrl = "https://api.www.appppa.cn"
     const confhouse= ref<any>({
       public:{
           url:baseRootUrl,
@@ -282,7 +282,7 @@
         pagination.current =1
         pagination.total =0
         Message.success({content:"",id:"asyncVersion",duration:10})
-      } 
+      }
     }
    //安装本地包
    const beforeUpload=()=>{
@@ -350,7 +350,7 @@
       pagination.current =1
       fetchData();
     };
-  
+
     watch(
       () => columns.value,
       (val) => {
@@ -398,7 +398,7 @@
                   Message.success({content:"更新成功",id:"asyncVersion",duration:1000})
                 }catch (error) {
                   Message.success({content:"更新中",id:"asyncVersion",duration:1})
-                } 
+                }
               },
             });
            }
@@ -407,7 +407,7 @@
          }
       }catch (error) {
         Message.success({content:"检查版本更新中",id:"asyncVersion",duration:1})
-      } 
+      }
     }
   //切换仓库
    const handleTabwarehouse=(val:string)=>{
@@ -441,7 +441,7 @@
         Message.success({content:"更新成功",id:"upprivateURl",duration:2000})
       }catch (error) {
         Message.success({content:"",id:"upprivateURl",duration:10})
-      } 
+      }
    }
     //打包
     const handlePackCode=async()=>{
@@ -509,7 +509,7 @@
     //下载客户终端代码
     const handleDownCode=(codeData:any)=>{
       if(codeData.url){
-        const link = document.createElement('a') // 创建一个 a 标签用来模拟点击事件	
+        const link = document.createElement('a') // 创建一个 a 标签用来模拟点击事件
         link.style.display = 'none'
         link.href =codeData.url
         document.body.appendChild(link)
@@ -609,7 +609,7 @@
           default:
           str="--"
           color=""
-      } 
+      }
       if(type=="color"){
          return color
       }else{
@@ -617,13 +617,13 @@
       }
     }
   </script>
-  
+
   <script lang="ts">
     export default {
       name: 'codestore',
     };
   </script>
-  
+
   <style scoped lang="less">
   .mytypography{
     width: 100%;
@@ -678,7 +678,7 @@
       margin-bottom: 3px;
       overflow-x: auto;
       :deep(.arco-radio-button-content){
-        white-space: nowrap; 
+        white-space: nowrap;
       }
     }
     .CofigContent{
@@ -691,7 +691,7 @@
       width: 135px;
       .dropItem{
         display: flex;
-     
+
       }
       .dropmenuempty{
         text-align: center;
@@ -710,4 +710,3 @@
     text-align: right;
   }
   </style>
-  
