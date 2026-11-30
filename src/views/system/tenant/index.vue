@@ -70,28 +70,74 @@
     <a-drawer
       v-model:visible="drawerVisible"
       :title="formModel.id ? '编辑租户' : '新增租户'"
-      width="500px"
+      width="560px"
       :footer="false"
       unmount-on-close
     >
-      <a-form :model="formModel" layout="vertical" ref="formRef">
-        <a-form-item label="租户编码" field="code" :rules="[{ required: true, message: '租户编码不能为空' }]">
-          <a-input v-model="formModel.code" placeholder="如：acme" :disabled="!!formModel.id" />
-        </a-form-item>
-        <a-form-item label="租户名称" field="name" :rules="[{ required: true, message: '租户名称不能为空' }]">
-          <a-input v-model="formModel.name" placeholder="如：Acme 科技有限公司" />
-        </a-form-item>
-        <a-form-item label="状态">
-          <a-switch v-model="formModel.status" :checked-value="0" :unchecked-value="1" />
-          <span class="ml-2 text-gray">正常/禁用</span>
-        </a-form-item>
-        <a-form-item label="到期时间">
-          <a-date-picker v-model="formModel.expire_time" show-time format="YYYY-MM-DD HH:mm:ss" placeholder="不填=永久" style="width: 100%" />
-        </a-form-item>
-        <a-form-item label="备注">
-          <a-textarea v-model="formModel.remark" :auto-size="{ minRows: 2, maxRows: 4 }" placeholder="可选" />
-        </a-form-item>
-      </a-form>
+      <a-tabs v-model:active-key="drawerTab">
+        <a-tab-pane key="base" title="基础信息">
+          <a-form :model="formModel" layout="vertical" ref="formRef">
+            <a-form-item label="租户编码" field="code" :rules="[{ required: true, message: '租户编码不能为空' }]">
+              <a-input v-model="formModel.code" placeholder="如：acme" :disabled="!!formModel.id" />
+            </a-form-item>
+            <a-form-item label="租户名称" field="name" :rules="[{ required: true, message: '租户名称不能为空' }]">
+              <a-input v-model="formModel.name" placeholder="如：Acme 科技有限公司" />
+            </a-form-item>
+            <a-form-item label="状态">
+              <a-switch v-model="formModel.status" :checked-value="0" :unchecked-value="1" />
+              <span class="ml-2 text-gray">正常/禁用</span>
+            </a-form-item>
+            <a-form-item label="到期时间">
+              <a-date-picker v-model="formModel.expire_time" show-time format="YYYY-MM-DD HH:mm:ss" placeholder="不填=永久" style="width: 100%" />
+            </a-form-item>
+            <a-form-item label="备注">
+              <a-textarea v-model="formModel.remark" :auto-size="{ minRows: 2, maxRows: 4 }" placeholder="可选" />
+            </a-form-item>
+          </a-form>
+        </a-tab-pane>
+        <a-tab-pane key="brand" title="品牌贴牌">
+          <a-form :model="formModel" layout="vertical" ref="brandFormRef">
+            <a-form-item label="系统标题">
+              <a-input v-model="formModel.title" placeholder="如：Acme 管理后台" />
+            </a-form-item>
+            <a-form-item label="Logo 图片 URL">
+              <a-input v-model="formModel.logo" placeholder="https://..." allow-clear />
+            </a-form-item>
+            <a-form-item label="Favicon 图标 URL">
+              <a-input v-model="formModel.favicon" placeholder="https://..." allow-clear />
+            </a-form-item>
+            <a-form-item label="公司名称">
+              <a-input v-model="formModel.company" allow-clear />
+            </a-form-item>
+            <a-form-item label="公司网站">
+              <a-input v-model="formModel.company_site" placeholder="https://" allow-clear />
+            </a-form-item>
+            <a-form-item label="地址">
+              <a-input v-model="formModel.address" allow-clear />
+            </a-form-item>
+            <a-form-item label="技术支持团队">
+              <a-input v-model="formModel.team" allow-clear />
+            </a-form-item>
+            <a-form-item label="团队网站">
+              <a-input v-model="formModel.team_site" placeholder="https://" allow-clear />
+            </a-form-item>
+            <a-form-item label="ICP 备案号">
+              <a-input v-model="formModel.icp" allow-clear />
+            </a-form-item>
+            <a-form-item label="版权信息">
+              <a-input v-model="formModel.copyright" placeholder="© 2024 XXX 版权所有" allow-clear />
+            </a-form-item>
+            <a-form-item label="登录页描述（JSON 数组）">
+              <a-textarea
+                v-model="formModel.login_desc"
+                :auto-size="{ minRows: 2, maxRows: 5 }"
+                placeholder='["欢迎使用","专业的企业级平台"]'
+              />
+              <div class="form-tip">JSON 数组格式，如包含中文请确保 UTF-8 编码</div>
+            </a-form-item>
+          </a-form>
+        </a-tab-pane>
+      </a-tabs>
       <div class="drawer-footer">
         <a-button @click="drawerVisible = false">取消</a-button>
         <a-button type="primary" :loading="saving" @click="handleSave">确定</a-button>
@@ -147,8 +193,10 @@ const isFullscreen = ref(false);
 const size = ref<SizeProps>('large');
 const boxheight = ref(document.documentElement.clientHeight);
 const drawerVisible = ref(false);
+const drawerTab = ref('base');
 const saving = ref(false);
 const formRef = ref();
+const brandFormRef = ref();
 
 const defaultFormModel = () => ({
   id: 0,
@@ -157,6 +205,18 @@ const defaultFormModel = () => ({
   status: 0,
   expire_time: '',
   remark: '',
+  // 品牌贴牌字段
+  title: '',
+  logo: '',
+  favicon: '',
+  login_desc: '',
+  company: '',
+  company_site: '',
+  address: '',
+  team: '',
+  team_site: '',
+  icp: '',
+  copyright: '',
 });
 const formModel = ref(defaultFormModel());
 
@@ -229,18 +289,33 @@ fetchData();
 
 const openAddDrawer = () => {
   formModel.value = defaultFormModel();
+  drawerTab.value = 'base';
   drawerVisible.value = true;
 };
 
 const openEditDrawer = (record: any) => {
   formModel.value = {
+    ...defaultFormModel(),
     id: record.id,
     code: record.code,
     name: record.name,
     status: record.status,
     expire_time: record.expire_time || '',
     remark: record.remark || '',
+    // 品牌贴牌字段（列表接口如果返回了就带上）
+    title: record.title || '',
+    logo: record.logo || '',
+    favicon: record.favicon || '',
+    login_desc: record.login_desc || '',
+    company: record.company || '',
+    company_site: record.company_site || '',
+    address: record.address || '',
+    team: record.team || '',
+    team_site: record.team_site || '',
+    icp: record.icp || '',
+    copyright: record.copyright || '',
   };
+  drawerTab.value = 'base';
   drawerVisible.value = true;
 };
 

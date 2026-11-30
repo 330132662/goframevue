@@ -4,7 +4,7 @@
       <a-space>
         <img
           alt="logo"
-          src="/logo.png"
+          :src="globalConfig.Logo || '/logo.png'"
           style="height: 33px;overflow: hidden;"
         />
         <div class="sitetitle" v-if="appStore.device === 'desktop'">
@@ -253,6 +253,8 @@
     triggerBtn.value.dispatchEvent(event);
   };
   const toggleDrawerMenu = inject('toggleDrawerMenu') as () => void;
+  // 获取 globalConfig（模板用）
+  const globalConfig = computed(() => (window as any).globalConfig || {});
   //获取网站配置-应用名称
     const AppTitle =computed(() => {
     switch (currentLocale.value) {

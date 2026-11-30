@@ -71,6 +71,8 @@ const useUserStore = defineStore('user', {
           const bc = res.branding;
           const gc = window.globalConfig || {};
           if (bc.title)        gc.AppTitle_zhCN      = bc.title;
+          if (bc.logo)         gc.Logo               = bc.logo;
+          if (bc.favicon)      gc.Favicon            = bc.favicon;
           if (bc.company)      gc.Company           = bc.company;
           if (bc.companySite)  gc.CompanySite       = bc.companySite;
           if (bc.address)      gc.Address           = bc.address;
@@ -79,7 +81,7 @@ const useUserStore = defineStore('user', {
           if (bc.icp)          gc.ICP               = bc.icp;
           if (bc.copyright)    gc.Copyright         = bc.copyright;
           if (bc.login_desc)   { try { gc.loginDesc_zhCN = JSON.parse(bc.login_desc); } catch { /* 兼容原值已是 JSON */ } }
-          if (bc.logo)         document.title = bc.title || '管理后台';
+          document.title = bc.title || document.title;
           window.globalConfig = gc;
         }
         resetLogoutPending(); // B3 登录成功复位 401 熔断标记，放行后续带 token 请求
