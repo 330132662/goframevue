@@ -7,6 +7,8 @@ enum Api {
     getOperationDetail = '/system/log/getOperationDetail',
     delLastLogin = '/system/log/delLastLogin',
     delLastOperation = '/system/log/delLastOperation',
+    getRunLogTree = '/system/log/getRunLogTree',
+    getRunLogList = '/system/log/getRunLogList',
 }
 
 //1.获取登录日志
@@ -41,4 +43,12 @@ export function delLastLogin() {
 //5.删除操作日志
 export function delLastOperation() {
     return defHttp.delete({ url: Api.delLastOperation}, { errorMessageMode: 'message' });
+}
+//6.获取运行日志文件树
+export function getRunLogTree() {
+    return defHttp.get({ url: Api.getRunLogTree }, { errorMessageMode: 'message' });
+}
+//7.获取运行日志内容
+export function getRunLogList(params: any) {
+    return defHttp.get({ url: Api.getRunLogList, params: params }, { errorMessageMode: 'message' });
 }

@@ -147,6 +147,13 @@
             <icon-down />
           </a-row>
           <template #content>
+            <a-doption @click="handleClearCache">
+              <template #icon>
+                <icon-delete />
+              </template>
+              清除缓存
+            </a-doption>
+            <a-divider :margin="1" />
             <a-doption @click="$router.push({ path: '/usersetting' })">
               <template #icon>
                 <icon-user />
@@ -218,6 +225,24 @@
   };
   const handleLogout = () => {
     logout();
+  };
+  const handleClearCache = () => {
+    const ok = confirm('确定要清除所有浏览器缓存吗？（菜单、Token、配置、语言等）');
+    if (!ok) return;
+    // 1. localStorage 全部清
+    localStorage.clear();
+    // 2. sessionStorage 全部清
+    sessionStorage.clear();
+    // 3. cookies 清掉（根路径 + 所有子路径）
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i];
+      const eqPos = cookie.indexOf('=');
+      const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+    }
+    // 4. 刷新页面（走登录流程，菜单重新拉）
+    location.reload();
   };
   const setDropDownVisible = () => {
     const event = new MouseEvent('click', {
