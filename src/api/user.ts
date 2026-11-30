@@ -8,6 +8,7 @@ export interface LoginData {
   password: string;
   captcha: number|undefined;
   codeid: string;
+  tenant_code?: string;
 } 
 enum Api {
   //用户

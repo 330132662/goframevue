@@ -40,6 +40,19 @@
     <a-form-item v-if="captchaShow && !ipWhitelisted" hide-label style="margin-top:-12px;">
       <a-alert type="warning" class="wl-alert">您的IP（{{ clientIp || '未知' }}）不在白名单，可联系管理员加白</a-alert>
     </a-form-item>
+    <a-form-item style="margin-top:-5px;margin-bottom:10px;">
+      <a-radio-group v-model="loginMode" type="button" size="medium" class="w-full">
+        <a-radio value="platform">🏢 平台登录</a-radio>
+        <a-radio value="tenant">🏪 租户登录</a-radio>
+      </a-radio-group>
+    </a-form-item>
+    <a-form-item v-if="loginMode === 'tenant'" field="tenant_code" hide-label :rules="[{ required: true, message: '请输入租户编码'}]" :validate-trigger="['change','blur']">
+      <a-input v-model="form.tenant_code" placeholder="租户编码，如：platform" allow-clear>
+        <template #prefix>
+          <icon-apps />
+        </template>
+      </a-input>
+    </a-form-item>
     <a-form-item style="margin-top:-5px;margin-bottom:15px;">
       <a-row justify="space-between" align="center" class="w-full">
         <a-checkbox v-model="loginConfig.rememberMe"> {{$t('login.form.rememberPassword')}}</a-checkbox>
@@ -82,8 +95,11 @@ const form = reactive({
   password: loginConfig.value.password,
   captcha: "",
   codeid: "",
-  expired: false
+  expired: false,
+  tenant_code: "",
 })
+// 登录模式：platform 平台登录（查 platform_admin 表） / tenant 租户登录（查 admin 表 + tenant_code）
+const loginMode = ref<string>('platform')
 
 // 验证码过期定时器
 const timer=ref() 
@@ -134,12 +150,17 @@ const handleLogin = async () => {
     const isInvalid = await formRef.value?.validate()
     if (isInvalid) return
     loading.value = true
-    await userStore.login({
+    const loginParams: any = {
       username: form.username,
-      password:form.password,
+      password: form.password,
       captcha: form.captcha,
-      codeid: form.codeid
-    })
+      codeid: form.codeid,
+    }
+    // 租户登录才传 tenant_code；平台登录不传（后端自动查 platform_admin 表）
+    if (loginMode.value === 'tenant') {
+      loginParams.tenant_code = form.tenant_code
+    }
+    await userStore.login(loginParams)
     const appStore = useAppStore();
     const { redirect, ...othersQuery } = router.currentRoute.value.query;
     // B2 登录成功后用 getHomePath(appAsyncRoute) 从菜单推导首页；
