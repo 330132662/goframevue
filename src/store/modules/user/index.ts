@@ -63,7 +63,25 @@ const useUserStore = defineStore('user', {
     async login(loginForm: any) {
       try {
         const res = await userLogin(loginForm);
-        setToken(res);
+        // 后端返回 res = { token, branding }；原来 res 就是 token 字符串，现在适配新格式
+        const token = typeof res === 'string' ? res : (res?.token ?? res);
+        setToken(token);
+        // 贴牌 branding：覆盖 globalConfig 里的品牌相关字段，让当前租户显示自己的品牌
+        if (res?.branding && typeof window !== 'undefined') {
+          const bc = res.branding;
+          const gc = window.globalConfig || {};
+          if (bc.title)        gc.AppTitle_zhCN      = bc.title;
+          if (bc.company)      gc.Company           = bc.company;
+          if (bc.companySite)  gc.CompanySite       = bc.companySite;
+          if (bc.address)      gc.Address           = bc.address;
+          if (bc.team)         gc.Team              = bc.team;
+          if (bc.teamSite)     gc.TeamSite          = bc.teamSite;
+          if (bc.icp)          gc.ICP               = bc.icp;
+          if (bc.copyright)    gc.Copyright         = bc.copyright;
+          if (bc.login_desc)   { try { gc.loginDesc_zhCN = JSON.parse(bc.login_desc); } catch { /* 兼容原值已是 JSON */ } }
+          if (bc.logo)         document.title = bc.title || '管理后台';
+          window.globalConfig = gc;
+        }
         resetLogoutPending(); // B3 登录成功复位 401 熔断标记，放行后续带 token 请求
         const appStore = useAppStore();
         appStore.setDynamicAddedRoute(false);//重注册路由
