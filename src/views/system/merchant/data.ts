@@ -1,0 +1,67 @@
+export const columns = [
+  {
+    title: 'ID',
+    dataIndex: 'id',
+    width: 60,
+    align: 'center',
+  },
+  {
+    title: '商户编号',
+    dataIndex: 'merchant_no',
+    width: 120,
+    align: 'center',
+  },
+  {
+    title: '商户名称',
+    dataIndex: 'name',
+    width: 160,
+    align: 'left',
+  },
+  {
+    title: '所属租户',
+    dataIndex: 'tenant_name',
+    width: 140,
+    align: 'left',
+  },
+  {
+    title: '联系人',
+    dataIndex: 'contact',
+    width: 100,
+    align: 'center',
+  },
+  {
+    title: '联系电话',
+    dataIndex: 'phone',
+    width: 120,
+    align: 'center',
+  },
+  {
+    title: '管理员数',
+    dataIndex: 'admin_count',
+    width: 90,
+    align: 'center',
+  },
+  {
+    title: '状态',
+    dataIndex: 'status',
+    slotName: 'status',
+    width: 90,
+    align: 'center',
+    fixed: 'left',
+  },
+  {
+    title: '创建时间',
+    dataIndex: 'createtime',
+    slotName: 'createtime',
+    width: 140,
+    align: 'center',
+  },
+  {
+    title: '操作',
+    dataIndex: 'operations',
+    slotName: 'operations',
+    fixed: 'right',
+    width: 240,
+    align: 'center',
+  },
+];

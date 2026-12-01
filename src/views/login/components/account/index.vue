@@ -44,12 +44,20 @@
       <a-radio-group v-model="loginMode" type="button" size="medium" class="w-full">
         <a-radio value="platform">🏢 平台登录</a-radio>
         <a-radio value="tenant">🏪 租户登录</a-radio>
+        <a-radio value="merchant">🏬 商户登录</a-radio>
       </a-radio-group>
     </a-form-item>
     <a-form-item v-if="loginMode === 'tenant'" field="tenant_code" hide-label :rules="[{ required: true, message: '请输入租户编码'}]" :validate-trigger="['change','blur']">
       <a-input v-model="form.tenant_code" placeholder="租户编码，如：platform" allow-clear>
         <template #prefix>
           <icon-apps />
+        </template>
+      </a-input>
+    </a-form-item>
+    <a-form-item v-if="loginMode === 'merchant'" field="merchant_code" hide-label :rules="[{ required: true, message: '请输入商户编号'}]" :validate-trigger="['change','blur']">
+      <a-input v-model="form.merchant_code" placeholder="商户编号，如：m001" allow-clear>
+        <template #prefix>
+          <icon-common />
         </template>
       </a-input>
     </a-form-item>
@@ -97,8 +105,9 @@ const form = reactive({
   codeid: "",
   expired: false,
   tenant_code: "",
+  merchant_code: "",
 })
-// 登录模式：platform 平台登录（查 platform_admin 表） / tenant 租户登录（查 admin 表 + tenant_code）
+// 登录模式：platform 平台登录（查 platform_admin 表） / tenant 租户登录（查 admin 表 + tenant_code） / merchant 商户登录（查 merchant_admin 表 + merchant_code）
 const loginMode = ref<string>('platform')
 
 // 验证码过期定时器
@@ -156,9 +165,12 @@ const handleLogin = async () => {
       captcha: form.captcha,
       codeid: form.codeid,
     }
-    // 租户登录才传 tenant_code；平台登录不传（后端自动查 platform_admin 表）
+    // 租户登录才传 tenant_code；商户登录传 merchant_code；平台登录都不传（后端自动查 platform_admin 表）
     if (loginMode.value === 'tenant') {
       loginParams.tenant_code = form.tenant_code
+    }
+    if (loginMode.value === 'merchant') {
+      loginParams.merchant_code = form.merchant_code
     }
     await userStore.login(loginParams)
     const appStore = useAppStore();
