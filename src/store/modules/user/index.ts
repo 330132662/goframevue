@@ -23,6 +23,9 @@ const useUserStore = defineStore('user', {
     introduction: undefined,
     id: 0,
     business_id: 0,
+    tenant_id: 0,      // 当前登录租户 id（平台为 0）
+    is_platform: false,// 平台管理员 true，租户/商户管理员 false
+    user_type: '',     // platform / tenant_admin / merchant_admin
     rooturls: {},//全部上传方式附件访问地址
     defrooturl: '',//设置的上传方式访问附件地址
     sessionTimeout: false,//登录是否已过期

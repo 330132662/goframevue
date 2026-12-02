@@ -73,10 +73,11 @@
     >
       <a-form :model="formModel" layout="vertical" ref="formRef">
         <a-form-item label="归属租户" field="tenant_id" :rules="[{ required: true, message: '请选择归属租户' }]">
-          <a-select v-model="formModel.tenant_id" placeholder="选择归属租户" allow-search allow-clear>
+          <a-select v-model="formModel.tenant_id" placeholder="选择归属租户" allow-search allow-clear :disabled="!isPlatform">
             <a-option v-for="t in tenantOptions" :key="t.id" :value="t.id" :label="`${t.name}（${t.code}）`" />
           </a-select>
-          <div class="form-tip">新建商户时必须选择归属租户；总平台开展业务也需通过租户下的商户来运营</div>
+          <div class="form-tip" v-if="isPlatform">新建商户时必须选择归属租户；总平台开展业务也需通过租户下的商户来运营</div>
+          <div class="form-tip" v-else>当前登录租户自动绑定，不可修改</div>
         </a-form-item>
         <a-form-item label="商户编号" field="merchant_no" :rules="[{ required: true, message: '商户编号不能为空' }]">
           <a-input v-model="formModel.merchant_no" placeholder="全局唯一，商户登录用，如：m001" :disabled="!!formModel.id" />
@@ -233,8 +234,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import useLoading from '@/hooks/loading';
+import { useUserStore } from '@/store';
 import {
   getList, save, upStatus, del, getRules,
   getAdmins, saveAdmin, delAdmin,
@@ -247,6 +249,11 @@ import { columns } from './data';
 import { Icon } from '@/components/Icon';
 import { Message } from '@arco-design/web-vue';
 import { tabletool, SizeProps, statusOptions } from '/@/components/tabletool';
+
+const userStore = useUserStore();
+// 踩坑注释：身份以 token 下发的 is_platform 为准，不能用当前路由或菜单推断。
+// 租户登录时归属租户锁定为自己，下拉框只读；平台登录才允许选。
+const isPlatform = computed(() => !!userStore.is_platform);
 
 const { loading, setLoading } = useLoading(true);
 const renderData = ref<any[]>([]);
@@ -287,6 +294,12 @@ const fetchData = async () => {
 };
 
 const loadTenants = async () => {
+  if (!isPlatform.value) {
+    // 租户端只展示自己，不拉全量租户列表（后端也会强制过滤，避免多余请求）
+    const tid = Number(userStore.tenant_id) || 0;
+    tenantOptions.value = tid ? [{ id: tid, name: '当前租户', code: '' }] : [];
+    return;
+  }
   try {
     const res = await getTenantList({});
     tenantOptions.value = res.list || [];
@@ -304,11 +317,25 @@ watch(
   { deep: true, immediate: true }
 );
 
+// userStore.info() 在登录后异步填充，身份就绪后重新加载租户选项
+watch(
+  () => [userStore.is_platform, userStore.tenant_id],
+  () => { loadTenants(); }
+);
+
 fetchData();
 loadTenants();
 
-const openAddDrawer = () => {
+const openAddDrawer = async () => {
+  // 兜底：极端时序下打开抽屉时身份还没回来，先同步一次
+  if (!isPlatform.value && !userStore.tenant_id) {
+    try { await userStore.info(); } catch { /* 错误已拦截 */ }
+  }
   formModel.value = defaultFormModel();
+  if (!isPlatform.value) {
+    // 租户登录：锁定为自己的 tenant_id，与 disabled 的下拉框显示一致
+    formModel.value.tenant_id = Number(userStore.tenant_id) || 0;
+  }
   drawerVisible.value = true;
 };
 
